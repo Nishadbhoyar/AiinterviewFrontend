@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+/* Assuming Geist is available locally or via another import, falling back to sans-serif */
+
+:root {
+  /* Colors */
+  --background-center: #0D0C22;
+  --background-edge: #01020A;
+  --surface-glass: rgba(22, 27, 51, 0.4);
+  --glass-border-light: rgba(255, 255, 255, 0.12);
+  --glass-border-highlight: rgba(255, 255, 255, 0.25);
+  
+  --primary: #3145f0; /* Adjusted for standard button pop */
+  --primary-hover: #4a5cf5;
+  --primary-glow: rgba(49, 69, 240, 0.5);
+  
+  --secondary: #ffabed;
+  --tertiary: #00dbe9;
+  --tertiary-glow: rgba(0, 219, 233, 0.4);
+
+  --text-primary: #e3dffe;
+  --text-variant: #8f8fa2;
+  
+  /* Typography */
+  --font-heading: 'Geist', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --container-max: 1200px;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-xl: 1.5rem;
+}
+
+/* =========================================
+   Global & Base Styles
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background-edge);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+/* =========================================
+   Typography & Utilities
+   ========================================= */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-tertiary { color: var(--tertiary); }
+.text-variant { color: var(--text-variant); }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Background Grid Pattern */
+.bg-grid-pattern {
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at top center, var(--background-center) 0%, var(--background-edge) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center top, center center, center center;
+  background-blend-mode: overlay, normal, normal;
+}
+
+/* =========================================
+   Navigation
+   ========================================= */
+.navbar {
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-actions span:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
+  transition: all 0.2s ease;
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 rgba(49, 69, 240, 0);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 0 20px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--glass-border-light);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   Glassmorphism System
+   ========================================= */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-light);
+  border-top: 1px solid var(--glass-border-highlight);
+  border-left: 1px solid var(--glass-border-highlight);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px rgba(1, 2, 10, 0.4);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.glass-panel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(1, 2, 10, 0.6);
+}
+
+/* =========================================
+   Hero Section
+   ========================================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 80px;
+  gap: 40px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(0, 219, 233, 0.05);
+  border: 1px solid rgba(0, 219, 233, 0.2);
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.hero-badge span:last-child {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 56px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.hero-title span {
+  color: var(--tertiary);
+  text-shadow: 0 0 30px var(--tertiary-glow);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+/* AI Orb Animation */
+.ai-orb-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.ai-orb {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 219, 233, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: spin 30s linear infinite;
+}
+
+.ai-orb::before {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 219, 233, 0.1);
+  box-shadow: inset 0 0 40px rgba(0, 219, 233, 0.1);
+}
+
+.orb-icon {
+  font-size: 64px !important;
+  color: var(--tertiary);
+  text-shadow: 0 0 20px var(--tertiary);
+  animation: pulse-glow 3s ease-in-out infinite alternate;
+  /* Counteract the parent spin so icon stays upright */
+  animation: counter-spin 30s linear infinite, pulse-glow 3s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   Features Section
+   ========================================= */
+.section {
+  padding-top: 40px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-header h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.feature-card h3 {
+  font-size: 20px;
+}
+
+.feature-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Pricing Section
+   ========================================= */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.price-tag {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 16px;
+}
+
+.pricing-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pricing-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.pricing-list span {
+  font-size: 20px;
+}
+
+/* Premium Styling Overlay */
+.premium-pricing {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-pricing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tertiary), var(--secondary), transparent);
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px 0;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================================
+   Animations & Keyframes
+   ========================================= */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes counter-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 40px;
+  }
+  
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .ai-orb-container {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid, .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-links {
+    display: none; /* Mobile menu needed */
+  }
+}
+
+/* AI Orb Animation Container (Keep these first two from before) */
+.ai-orb-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.ai-orb {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 219, 233, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: spin 30s linear infinite;
+}
+
+/* =========================================
+   NEW: AI Ripple Animation Elements
+   ========================================= */
+
+/* The central glowing brain/core */
+.ai-core {
+  width: 64px;
+  height: 64px;
+  background: var(--tertiary);
+  border-radius: 50%;
+  box-shadow: 0 0 30px var(--tertiary), inset 0 0 15px rgba(255, 255, 255, 0.8);
+  animation: pulse-core 2s ease-in-out infinite alternate;
+  z-index: 10;
+}
+
+/* The expanding wave rings */
+.ai-ripple {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  background: transparent;
+  border: 2px solid var(--tertiary);
+  border-radius: 50%;
+  animation: ripple-expand 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Staggering the animation start times to create continuous waves */
+.ripple-1 { animation-delay: 0s; }
+.ripple-2 { animation-delay: 1s; }
+.ripple-3 { animation-delay: 2s; }
+
+/* =========================================
+   Update the Keyframes section
+   ========================================= */
+
+/* (Keep your existing 'spin' keyframe) */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* New animations for the AI effect */
+@keyframes pulse-core {
+  0% { 
+    transform: scale(0.85); 
+    box-shadow: 0 0 20px rgba(0, 219, 233, 0.5); 
+  }
+  100% { 
+    transform: scale(1.1); 
+    box-shadow: 0 0 50px var(--tertiary), 0 0 80px rgba(0, 219, 233, 0.3); 
+    background: #4dffff; /* slightly brighter at peak */
+  }
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+    border-width: 3px;
+  }
+  100% {
+    transform: scale(3.5); /* Expands out to fill the container */
+    opacity: 0;
+    border-width: 1px;
+  }
+}

@@ -1,0 +1,23 @@
+/* App.css */
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+/* Optional: If you want to apply the background grid globally 
+   instead of just on the landing page, you can move it here. */
+.global-bg-grid {
+  min-height: 100vh;
+  width: 100%;
+  background: 
+    radial-gradient(circle at top center, var(--background-center) 0%, var(--background-edge) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center top, center center, center center;
+  background-blend-mode: overlay, normal, normal;
+}

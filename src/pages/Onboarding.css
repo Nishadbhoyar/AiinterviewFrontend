@@ -1,0 +1,354 @@
+/* =========================================
+   Onboarding Layout & Containers
+   ========================================= */
+.onboarding-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 24px 80px 24px;
+  color: var(--text-primary, #e3dffe);
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading, 'Geist', sans-serif);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 48px;
+  letter-spacing: -0.5px;
+}
+
+.text-ai-glow-cyan {
+  color: var(--tertiary, #00dbe9);
+  text-shadow: 0 0 15px rgba(0, 219, 233, 0.5);
+}
+
+.onboarding-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 56px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* =========================================
+   Progress Stepper
+   ========================================= */
+.stepper-container {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 56px;
+  padding: 0 16px;
+}
+
+.stepper-track {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: var(--glass-stroke, rgba(255, 255, 255, 0.12));
+  z-index: 0;
+}
+
+.stepper-fill {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  height: 2px;
+  background: var(--secondary, #ffabed);
+  box-shadow: 0 0 12px var(--secondary);
+  z-index: 1;
+  transition: width 0.4s ease-in-out;
+}
+
+.step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-container-high, #29283f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-variant, #8f8fa2);
+  transition: all 0.3s ease;
+}
+
+.step-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 12px;
+  color: var(--text-variant, #8f8fa2);
+  transition: color 0.3s ease;
+}
+
+.step.active .step-circle {
+  background: var(--secondary, #ffabed);
+  color: var(--space-black, #01020A);
+  box-shadow: 0 0 24px rgba(255, 171, 237, 0.6);
+}
+
+.step.active .step-label {
+  color: var(--secondary, #ffabed);
+}
+
+/* =========================================
+   Typography & Headers
+   ========================================= */
+.onboarding-title {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.onboarding-title h1 {
+  font-family: var(--font-heading, 'Geist', sans-serif);
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.onboarding-title p {
+  color: var(--text-variant, #8f8fa2);
+  font-size: 16px;
+}
+
+/* =========================================
+   Form Elements
+   ========================================= */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.input-group label {
+  display: block;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 14px;
+  margin-bottom: 16px;
+  color: var(--text-primary, #e3dffe);
+  letter-spacing: 0.05em;
+}
+
+/* Select Dropdown */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  width: 100%;
+  appearance: none;
+  background-color: var(--space-black, #01020A);
+  border: 1px solid var(--glass-stroke, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius-md, 0.75rem);
+  padding: 16px 20px;
+  color: #fff;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 16px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-wrapper select:focus {
+  border-color: var(--tertiary, #00dbe9);
+  box-shadow: 0 0 0 1px var(--tertiary);
+}
+
+.select-wrapper .material-symbols-outlined {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-variant, #8f8fa2);
+  pointer-events: none;
+}
+
+/* Range Slider */
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.slider-header label {
+  margin-bottom: 0;
+}
+
+.slider-value {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 14px;
+  color: var(--tertiary, #00dbe9);
+  font-weight: 500;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: var(--surface-container-high, #29283f);
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--tertiary, #00dbe9);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -6px;
+  box-shadow: 0 0 12px var(--tertiary);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-variant, #8f8fa2);
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+/* Skills Chips */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-chip {
+  background-color: var(--space-black, #01020A);
+  border: 1px solid transparent;
+  color: var(--text-variant, #8f8fa2);
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-chip:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.skill-chip.active {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.skill-chip-add {
+  border: 1px dashed var(--glass-stroke, rgba(255, 255, 255, 0.12));
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skill-chip-add:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--glass-stroke, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius-lg, 1rem);
+  padding: 40px;
+  text-align: center;
+  background-color: rgba(1, 2, 10, 0.4); /* Dark recessed background */
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dropzone.dragging {
+  border-color: var(--primary, #3145f0);
+  background-color: rgba(49, 69, 240, 0.05);
+}
+
+.dropzone-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--primary, #bdc2ff);
+}
+
+/* Footer Actions */
+.actions-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--glass-stroke, rgba(255, 255, 255, 0.12));
+}
+
+/* =========================================
+   Responsive Adjustments
+   ========================================= */
+@media (max-width: 768px) {
+  .onboarding-card {
+    padding: 32px 24px;
+  }
+
+  .stepper-container {
+    padding: 0;
+  }
+
+  .stepper-track, .stepper-fill {
+    left: 12px;
+    right: 12px;
+  }
+
+  .actions-footer {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .actions-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
